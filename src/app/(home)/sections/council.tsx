@@ -17,7 +17,8 @@ export default function Council() {
           </h2>
         </RevealFade>
 
-        <div className={`
+        <div
+          className={`
           grid grid-cols-2 gap-2.5
           sm:grid-cols-3
           md:grid-cols-4 md:gap-4
@@ -32,11 +33,8 @@ export default function Council() {
 
         <RevealFade>
           <p className="mt-8 max-w-lg text-sm font-normal text-balance">
-            The council members boast extensive experience, particularly hailing from music backgrounds, and are
-            {' '}
-            <span className="text-brand">recognized as prominent leaders</span>
-            {' '}
-            within the industry.
+            The council members boast extensive experience, particularly hailing from music backgrounds, and are{' '}
+            <span className="text-brand">recognized as prominent leaders</span> within the industry.
           </p>
         </RevealFade>
       </div>
@@ -73,7 +71,8 @@ function MemberCard({ member }: { member: Member }) {
         )}
       >
         <div>
-          <div className={`
+          <div
+            className={`
             relative inline-block overflow-hidden rounded-full border
             border-foreground/10 p-1.5 transition-all duration-500
             group-hover:border-brand
@@ -108,7 +107,8 @@ function MemberCard({ member }: { member: Member }) {
           >
             {member.name}
           </h3>
-          <p className="
+          <p
+            className="
             text-xs font-medium tracking-tighter text-balance opacity-55
           "
           >

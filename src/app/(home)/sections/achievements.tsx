@@ -14,7 +14,8 @@ export default function Achievements() {
             </h2>
           </RevealFade>
 
-          <div className={`
+          <div
+            className={`
             mt-16 grid grid-cols-2 gap-4
             md:ml-72 md:gap-10
             lg:grid-cols-3
@@ -44,12 +45,14 @@ function AchievementCard({ achievement }: { achievement: Achievement }) {
   return (
     <RevealFade>
       <div className="flex flex-col">
-        <div className={`
+        <div
+          className={`
           w-[10%] font-serif text-4xl leading-none! font-extralight
           md:text-5xl
         `}
         >
-          <span className={`
+          <span
+            className={`
             inline-block bg-linear-to-b from-brand to-brand-darker bg-clip-text
             text-transparent
           `}
@@ -57,7 +60,8 @@ function AchievementCard({ achievement }: { achievement: Achievement }) {
             {achievement.number}
           </span>
         </div>
-        <h3 className="
+        <h3
+          className="
           relative mt-1 text-xl leading-none! font-light tracking-tight
           text-balance
         "
@@ -65,7 +69,8 @@ function AchievementCard({ achievement }: { achievement: Achievement }) {
           {achievement.title}
         </h3>
 
-        <p className={`
+        <p
+          className={`
           mt-6 text-xs text-balance opacity-55
           md:text-sm
         `}
@@ -118,6 +123,6 @@ const achievements: Achievement[] = [
     number: '6.',
     title: 'Networking',
     description:
-      'Inclusion of two local publishers on the Board of Directors of MACP. Leading the effort to revise the definition of a local publisher in MACP\'s M&A, stipulating that only local publishers have the authority to elect their representatives to the MACP Board of Directors.',
+      "Inclusion of two local publishers on the Board of Directors of MACP. Leading the effort to revise the definition of a local publisher in MACP's M&A, stipulating that only local publishers have the authority to elect their representatives to the MACP Board of Directors.",
   },
 ]

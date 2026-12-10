@@ -1,5 +1,6 @@
 import { RevealFade } from '@/components/reveal-fade'
 import { cn } from '@/lib/utils'
+
 import styles from './styles.module.css'
 
 const POSTS_LIMIT = 6
@@ -11,13 +12,11 @@ export default async function Instagram() {
 
   try {
     posts = await getInstagramPosts()
-  }
-  catch (error) {
+  } catch (error) {
     console.error('Instagram fetch error:', error)
   }
 
-  if (posts.length === 0)
-    return null
+  if (posts.length === 0) return null
 
   return (
     <section className="relative z-10 overflow-hidden py-20">
@@ -30,13 +29,13 @@ export default async function Instagram() {
             </h2>
           </RevealFade>
 
-          <p className="
+          <p
+            className="
             -mt-6 text-2xl leading-[1.1]! font-light tracking-tighter
             text-pretty
           "
           >
-            Follow us
-            {' '}
+            Follow us{' '}
             <a
               href="https://www.instagram.com/mpa.my/"
               target="_blank"
@@ -53,14 +52,14 @@ export default async function Instagram() {
               )}
             >
               @mpa.my
-            </a>
-            {' '}
+            </a>{' '}
             for the latest updates
           </p>
         </div>
 
         {/* Posts Grid: 2 cols → 3 cols → 6 cols */}
-        <div className="
+        <div
+          className="
           grid grid-cols-2 gap-3
           md:grid-cols-3
           lg:grid-cols-6
@@ -76,9 +75,7 @@ export default async function Instagram() {
 }
 
 function PostCard({ post }: { post: Post }) {
-  const imageUrl = post.media_type === 'VIDEO'
-    ? post.thumbnail_url
-    : post.media_url
+  const imageUrl = post.media_type === 'VIDEO' ? post.thumbnail_url : post.media_url
   const caption = post.caption?.slice(0, 150) || 'View on Instagram'
 
   return (
@@ -112,7 +109,8 @@ function PostCard({ post }: { post: Post }) {
       )}
 
       {/* Gradient overlay */}
-      <div className="
+      <div
+        className="
         absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent
         opacity-70 transition-opacity duration-300
         group-hover:opacity-95
@@ -142,11 +140,13 @@ function PostCard({ post }: { post: Post }) {
           {caption}
         </p>
 
-        <div className="
+        <div
+          className="
           flex items-center justify-between gap-2 text-xs text-white/70
         "
         >
-          <span className="
+          <span
+            className="
             opacity-0 transition-all duration-300
             group-hover:opacity-100
           "
@@ -184,19 +184,18 @@ function CarouselIcon() {
       fill="currentColor"
       className="size-5 text-white drop-shadow-lg"
     >
-      <path fillRule="evenodd" d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z" clipRule="evenodd" />
+      <path
+        fillRule="evenodd"
+        d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z"
+        clipRule="evenodd"
+      />
     </svg>
   )
 }
 
 function InstagramIcon() {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 256 256"
-      className="size-5 shrink-0"
-      fill="currentColor"
-    >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="size-5 shrink-0" fill="currentColor">
       <path d="M128 80a48 48 0 1 0 48 48a48.05 48.05 0 0 0-48-48m0 80a32 32 0 1 1 32-32a32 32 0 0 1-32 32m48-136H80a56.06 56.06 0 0 0-56 56v96a56.06 56.06 0 0 0 56 56h96a56.06 56.06 0 0 0 56-56V80a56.06 56.06 0 0 0-56-56m40 152a40 40 0 0 1-40 40H80a40 40 0 0 1-40-40V80a40 40 0 0 1 40-40h96a40 40 0 0 1 40 40Z" />
     </svg>
   )

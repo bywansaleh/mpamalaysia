@@ -5,25 +5,26 @@ import * as React from 'react'
 import { RevealFade } from '@/components/reveal-fade'
 import Section from '@/components/section'
 import { cn } from '@/lib/utils'
+
 import styles from './styles.module.css'
 
 export default function Pillars() {
   return (
     <Section id="pillars" className="relative scroll-m-20 py-10">
       <div className="relative container">
-        <p className={`
+        <p
+          className={`
           mt-20 mb-10 max-w-(--breakpoint-md) text-2xl leading-[1.1]! font-light
           tracking-tighter text-balance
           md:text-3xl
         `}
         >
           Music Publishers Association of Malaysia safeguards the rights and promotes the works of music publishers in
-          the country.
-          {' '}
-          <span className="opacity-50">We focus on the following six pillars.</span>
+          the country. <span className="opacity-50">We focus on the following six pillars.</span>
         </p>
 
-        <div className={`
+        <div
+          className={`
           grid grid-cols-1 gap-2.5
           sm:grid-cols-2 sm:gap-4
           lg:grid-cols-3
@@ -51,7 +52,7 @@ export default function Pillars() {
   )
 }
 
-function PillarCard({ pillar, index }: { pillar: Pillar, index: number }) {
+function PillarCard({ pillar, index }: { pillar: Pillar; index: number }) {
   return (
     <RevealFade delay={index * 0.1} className="h-full">
       <div
@@ -94,14 +95,16 @@ function PillarCard({ pillar, index }: { pillar: Pillar, index: number }) {
           />
         </div>
 
-        <h3 className={`
+        <h3
+          className={`
           text-lg leading-none! font-medium tracking-tighter
           md:text-2xl
         `}
         >
           {pillar.title}
         </h3>
-        <p className={`
+        <p
+          className={`
           mt-auto text-xs leading-snug! text-balance opacity-55
           md:text-sm
         `}
@@ -148,19 +151,9 @@ const pillars: Pillar[] = [
     title: 'Joint Rights Movement',
     description: (
       <>
-        Collaborating to manage royalties and protect copyrights with Performing Rights Organizations such as
-        {' '}
-        <a href="https://macp.com.my">MACP</a>
-        {' '}
-        (Malaysia),
-        {' '}
-        <a href="https://wami.id/">WAMI</a>
-        {' '}
-        (Indonesia),
-        {' '}
-        <a href="https://www.compass.org.sg/">COMPASS</a>
-        {' '}
-        (Singapore), and others.
+        Collaborating to manage royalties and protect copyrights with Performing Rights Organizations such as{' '}
+        <a href="https://macp.com.my">MACP</a> (Malaysia), <a href="https://wami.id/">WAMI</a> (Indonesia),{' '}
+        <a href="https://www.compass.org.sg/">COMPASS</a> (Singapore), and others.
       </>
     ),
     icon: <Speech />,

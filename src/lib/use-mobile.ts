@@ -25,16 +25,14 @@ export function useMediaQuery(query: string): boolean {
     // Listen matchMedia
     if (matchMedia.addListener) {
       matchMedia.addListener(handleChange)
-    }
-    else {
+    } else {
       matchMedia.addEventListener('change', handleChange)
     }
 
     return () => {
       if (matchMedia.removeListener) {
         matchMedia.removeListener(handleChange)
-      }
-      else {
+      } else {
         matchMedia.removeEventListener('change', handleChange)
       }
     }

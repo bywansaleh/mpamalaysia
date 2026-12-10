@@ -13,10 +13,7 @@ const sdnBhdRegex = /( \(M\))? Sdn Bhd$/
 
 export default function Publishers() {
   return (
-    <Section
-      id="publishers"
-      className="relative max-w-[100vw] scroll-m-10 py-20"
-    >
+    <Section id="publishers" className="relative max-w-[100vw] scroll-m-10 py-20">
       <div className="container">
         <RevealFade delay={1}>
           <h2 className={styles.publishers_header}>
@@ -59,7 +56,8 @@ export default function Publishers() {
             )}
           >
             <RevealFade>
-              <div className={`
+              <div
+                className={`
                 relative z-0 flex flex-nowrap gap-6 overflow-hidden
               `}
               >
@@ -80,24 +78,24 @@ export default function Publishers() {
               </div>
             </RevealFade>
             <RevealFade delay={0.5}>
-              <div className={`
+              <div
+                className={`
                 relative z-0 mt-2 flex flex-nowrap gap-6 overflow-hidden
                 md:mt-6
               `}
               >
                 <div className="flex animate-marquee gap-6 direction-[reverse]">
-                  {publishers.toReversed()
+                  {publishers
+                    .toReversed()
                     .filter(publisher => publisher.logo !== undefined)
 
                     .map((publisher, i) => (
                       <PublisherLogo key={i} publisher={publisher} />
                     ))}
                 </div>
-                <div
-                  className="flex animate-marquee gap-6 direction-[reverse]"
-                  aria-hidden
-                >
-                  {publishers.toReversed()
+                <div className="flex animate-marquee gap-6 direction-[reverse]" aria-hidden>
+                  {publishers
+                    .toReversed()
                     .filter(publisher => publisher.logo !== undefined)
                     .map((publisher, i) => (
                       <PublisherLogo key={i} publisher={publisher} />

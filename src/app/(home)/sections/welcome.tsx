@@ -5,15 +5,14 @@ export default function Welcome() {
     <Section id="welcome" className="relative">
       <div className="relative container pt-48 pb-10">
         <div className="">
-          <h2 className={`
+          <h2
+            className={`
             max-w-(--breakpoint-xl) font-heading text-4xl font-medium
             tracking-tight text-balance
             md:text-6xl
           `}
           >
-            <span className="inline-block text-gray-500">Protecting and promoting</span>
-            {' '}
-            the rights and interests of
+            <span className="inline-block text-gray-500">Protecting and promoting</span> the rights and interests of
             music publishers in&nbsp;Malaysia.
           </h2>
         </div>
@@ -32,7 +31,8 @@ export default function Welcome() {
         {/* <div className="absolute right-0 top-1/2 -z-10 size-[50rem] -translate-y-1/2 rounded-full border-[4rem] border-brand opacity-10 blur-[3px]" /> */}
       </div>
 
-      <div className={`
+      <div
+        className={`
         pointer-events-none absolute inset-0 -z-10 bg-[url(/images/dot.svg)]
         bg-repeat opacity-50 invert
         [mask:linear-gradient(to_bottom,black,transparent)]

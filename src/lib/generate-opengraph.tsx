@@ -153,8 +153,7 @@ export default async function generateOpenGraph({
     )
 
     return new ImageResponse(output, options)
-  }
-  catch (e: any) {
+  } catch (e: any) {
     return new Response(`Failed to generate the image`, {
       status: 500,
     })

@@ -6,7 +6,6 @@ import Footer from '@/components/footer'
 import Nav from '@/components/nav'
 import { TailwindIndicator } from '@/components/tailwind-indicator'
 import { bgDark, bgLight, hue } from '@/styles/colors'
-
 import '@/styles/globals.css'
 
 export * from '@/app/metadata'
@@ -32,7 +31,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Providers>
-          <div className={`
+          <div
+            className={`
             grid min-h-screen w-screen grid-rows-[auto_1fr_auto] overflow-hidden
           `}
           >

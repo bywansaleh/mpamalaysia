@@ -43,7 +43,8 @@ export default function Nav() {
           })}
         </div>
 
-        <div className={`
+        <div
+          className={`
           pointer-events-none absolute inset-x-0 top-0 block h-20 bg-background
           [mask:linear-gradient(to_top,transparent,black)]
           sm:hidden
@@ -52,7 +53,8 @@ export default function Nav() {
 
         <div className="z-10 container">
           <div className="flex items-end justify-between">
-            <div className={`
+            <div
+              className={`
               h-14
               sm:h-20
             `}
@@ -61,7 +63,8 @@ export default function Nav() {
               <span className="sr-only">{siteTitle}</span>
             </div>
 
-            <ul className={`
+            <ul
+              className={`
               -mb-1.5 flex h-8 items-center rounded-full p-1 text-xs
               leading-none! font-medium tracking-tight ring-foreground/7
               sm:mb-1.5 sm:h-9 sm:gap-1 sm:bg-card/50 sm:text-sm sm:ring-1
@@ -80,7 +83,7 @@ export default function Nav() {
                       `,
                       section === link.id && 'text-white!',
                     )}
-                    onClick={(ev) => {
+                    onClick={ev => {
                       ev.preventDefault()
                       const el = document.getElementById(link.id)
                       if (el) {

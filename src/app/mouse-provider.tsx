@@ -9,14 +9,13 @@ export default function MouseProvider() {
   // const mvy = useMotionValue(0);
 
   useEffect(() => {
-    const updateMousePosition: EventListener = (ev) => {
+    const updateMousePosition: EventListener = ev => {
       let x: number, y: number
       if ('touches' in ev) {
-        const touch = (ev as TouchEvent).touches[0];
-        [x, y] = [touch.clientX, touch.clientY]
-      }
-      else {
-        [x, y] = [(ev as MouseEvent).clientX, (ev as MouseEvent).clientY]
+        const touch = (ev as TouchEvent).touches[0]
+        ;[x, y] = [touch.clientX, touch.clientY]
+      } else {
+        ;[x, y] = [(ev as MouseEvent).clientX, (ev as MouseEvent).clientY]
       }
 
       document.documentElement.style.setProperty('--mx', Math.round(x).toString())

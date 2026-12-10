@@ -14,17 +14,15 @@ export default function useMousePosition({ target, includeTouch = false }: UseMo
 
   useEffect(() => {
     const element = target.current
-    if (!element)
-      return
+    if (!element) return
 
     const updateMousePosition = (ev: MouseEvent | TouchEvent) => {
       let x: number, y: number
       if ('touches' in ev) {
-        const touch = ev.touches[0];
-        [x, y] = [touch.clientX, touch.clientY]
-      }
-      else {
-        [x, y] = [ev.clientX, ev.clientY]
+        const touch = ev.touches[0]
+        ;[x, y] = [touch.clientX, touch.clientY]
+      } else {
+        ;[x, y] = [ev.clientX, ev.clientY]
       }
       motionX.set(x)
       motionY.set(y)

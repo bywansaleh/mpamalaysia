@@ -27,8 +27,7 @@ export default function ThemeSelect() {
     setMounted(true)
   }, [])
 
-  if (!mounted)
-    return null
+  if (!mounted) return null
 
   function toggle() {
     const themeKeys = Object.keys(themes)
