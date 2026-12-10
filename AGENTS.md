@@ -42,7 +42,7 @@ TypeScript 7 is the only `typescript` in this repo. There is no TypeScript 6 pac
 
 `next.config.mjs` sets `experimental.useTypeScriptCli: true`. Next 16.4 and later reject TypeScript 7 without it, even with `ignoreBuildErrors`. With it, Next type-checks through the `tsc` CLI.
 
-Security overrides in `package.json` exist because the vulnerable packages are pinned exactly by their parents (`satori` → fflate 0.7.3, `@tailwindcss/typography` → postcss-selector-parser 6.0.10). The postcss-selector-parser override is scoped to that one parent because only 6.x is affected. Scoping it globally would downgrade the healthy 7.1.7 copies. Keep `bun audit` free of new advisories, and do not drop an override without re-running it.
+Security overrides in `package.json` exist because the vulnerable packages are pinned exactly by their parents (`satori` → fflate 0.7.3, `@tailwindcss/typography` → postcss-selector-parser 6.0.10). The `css-what` override forces 8.1.0 over the 6.x copies from `cheerio-select` and `css-select`. The 6.x copies have three advisories. The postcss-selector-parser override is scoped to that one parent because only 6.x is affected. Scoping it globally would downgrade the healthy 7.1.7 copies. Keep `bun audit` free of new advisories, and do not drop an override without re-running it.
 
 The predev lifecycle removes the generated .next/ directory before `bun dev`. There is currently no test script or test tree; the normal validation baseline is lint, format check, TypeScript, build, and a browser smoke check for UI work.
 
