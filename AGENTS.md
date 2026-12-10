@@ -25,29 +25,26 @@ Bun skips dependency lifecycle scripts unless the package is listed in `package.
 ~~~bash
 bun dev               # Next dev server on port 2656
 bun dev-https         # HTTPS dev server on port 2656
-bun lint              # ESLint
-bun lint:fix          # ESLint autofix
+bun lint              # oxlint, type-aware
+bun lint:fix          # oxlint autofix
+bun format            # oxfmt, write
+bun format:check      # oxfmt, check only
 bun tsc               # TypeScript check
 bun build             # Production build
 bun start             # Serve the production build
 ~~~
 
-TypeScript runs side-by-side on purpose. TypeScript 7 ships no JS compiler API, so `typescript-eslint` (and therefore ESLint) crashes on load if `typescript` resolves to 7.x. `package.json` therefore aliases:
+Linting uses oxlint with type-aware rules from `oxlint-tsgolint`. Config is `.oxlintrc.json`. The `better-tailwindcss` rules run as an oxlint `jsPlugins` entry.
 
-~~~json
-{
-  "devDependencies": {
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
-  }
-}
-~~~
+Formatting uses oxfmt. Config is `.oxfmtrc.json`. It sorts imports and ignores CSS, JSON and Markdown.
 
-`tsc` (and `bun tsc`) is TypeScript 7 native; `typescript` resolves to the 6.0 API for tooling, with `tsc6` as its binary. Do not "upgrade" the `typescript` key to 7.x — `bun lint` will fail with `typescript-eslint does not support TS 7.0`. Revert this pair only once typescript-eslint supports TS >= 7.1.
+TypeScript 7 is the only `typescript` in this repo. There is no TypeScript 6 package and no alias. ESLint is gone because typescript-eslint needs the TypeScript JS API, which TypeScript 7 does not ship.
 
-Security overrides in `package.json` exist because the vulnerable packages are pinned exactly by their parents (`satori` → fflate 0.7.3, `oxfmt` → tinypool 2.1.0, `@tailwindcss/typography` → postcss-selector-parser 6.0.10, `micromark-extension-math` → katex ^0.16, old nested `@typescript-eslint/utils` copies → vulnerable minimatch, `typescript-plugin-css-modules` → `stylus` → vulnerable glob). The stylus glob override is safe because this repo has no `.styl` files. The postcss-selector-parser override is scoped to that one parent because only 6.x is affected; scoping it globally would downgrade the healthy 7.1.7 copies. Keep `bun audit` at zero vulnerabilities, and do not drop an override without re-running it.
+`next.config.mjs` sets `experimental.useTypeScriptCli: true`. Next 16.4 and later reject TypeScript 7 without it, even with `ignoreBuildErrors`. With it, Next type-checks through the `tsc` CLI.
 
-The predev lifecycle removes the generated .next/ directory before `bun dev`. There is currently no test script or test tree; the normal validation baseline is lint, TypeScript, build, and a browser smoke check for UI work.
+Security overrides in `package.json` exist because the vulnerable packages are pinned exactly by their parents (`satori` → fflate 0.7.3, `@tailwindcss/typography` → postcss-selector-parser 6.0.10). The postcss-selector-parser override is scoped to that one parent because only 6.x is affected. Scoping it globally would downgrade the healthy 7.1.7 copies. Keep `bun audit` free of new advisories, and do not drop an override without re-running it.
+
+The predev lifecycle removes the generated .next/ directory before `bun dev`. There is currently no test script or test tree; the normal validation baseline is lint, format check, TypeScript, build, and a browser smoke check for UI work.
 
 ## Runtime map
 
@@ -95,7 +92,7 @@ Production runs on Vercel in a **different account from the local CLI**: project
 1. Trace the target from **src/app/(home)/page.tsx** or the relevant route before editing. Decide whether the change belongs in a section component, its data file, a shared component, or a global token.
 2. Check the server/client boundary before importing hooks, browser APIs, next-themes, Nanostores, or Framer Motion.
 3. For content changes, verify every referenced image/logo path exists under **public/images/** and preserve the data shape used by the renderer.
-4. Run `bun lint`, `bun tsc`, and `bun build` after code changes. For UI changes, run `bun dev` and check http://localhost:2656 in light and dark modes at narrow and wide widths, including anchor navigation.
+4. Run `bun lint`, `bun format:check`, `bun tsc`, and `bun build` after code changes. For UI changes, run `bun dev` and check http://localhost:2656 in light and dark modes at narrow and wide widths, including anchor navigation.
 5. For Instagram changes, test both with a configured token and without one. Test the refresh route with an explicit Bearer header and never print token values in logs or output.
 
 ## Known repository edges
