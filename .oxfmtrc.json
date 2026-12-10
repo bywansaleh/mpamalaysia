@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "semi": false,
+  "printWidth": 120,
+  "arrowParens": "avoid",
+  "sortPackageJson": false,
+  "sortImports": {
+    "groups": [
+      "type-import",
+      ["type-parent", "type-sibling", "type-index", "type-internal"],
+      "value-builtin",
+      "value-external",
+      "value-internal",
+      ["value-parent", "value-sibling", "value-index"],
+      "unknown"
+    ],
+    "newlinesBetween": true
+  },
+  "ignorePatterns": [
+    "**/*.{md,mdx,json,jsonc,json5,yaml,yml,toml,css,scss,html,vue,graphql,hbs}",
+    ".*/**",
+    "next-env.d.ts",
+    "public/**",
+    "tailwind.config.ts.old"
+  ]
+}
