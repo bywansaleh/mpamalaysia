@@ -63,7 +63,7 @@ The Instagram integration is server-only:
 - **INSTAGRAM_SETUP.md** is the operational companion for this integration. When changing the token flow, endpoint, fields, cache policy, or cron behavior, update that document too; code and vercel.json remain authoritative.
 - IG_USER_ID may exist in a local environment file, but current source does not read it.
 
-Metadata and discoverability live in **src/app/metadata.ts**, **src/app/sitemap.ts**, and **src/app/robots.ts**. When changing social previews, also inspect the image assets under **src/app/** and **src/lib/generate-opengraph.tsx**.
+Metadata and discoverability live in **src/app/metadata.ts**, **src/app/sitemap.ts**, and **src/app/robots.ts**. Social previews are the static **src/app/opengraph-image.png** and **src/app/twitter-image.png**.
 
 ## Deployment
 
@@ -81,7 +81,7 @@ Production runs on Vercel in a **different account from the local CLI**: project
 - Keep static page content in the section's *.data.tsx file when it is already separated there. Keep the data type beside the data.
 - Preserve the current server/client boundary. Add 'use client' only for browser state, effects, observers, theme access, or animation components that require it.
 - Reuse **Section** for scroll-section tracking, **RevealFade** for viewport reveals, and **cn()** for conditional/merged class names.
-- Tailwind CSS 4 is wired through **src/styles/globals.css** and @tailwindcss/postcss. **tailwind.config.ts.old** is not the active configuration.
+- Tailwind CSS 4 is wired through **src/styles/globals.css** and @tailwindcss/postcss.
 - Section-specific reusable CSS is in **src/app/(home)/sections/styles.module.css**; it uses @reference to reach the global Tailwind entry point.
 - Theme tokens are defined in **src/styles/globals.css** and **src/styles/colors.ts**, then hue, bgLight, and bgDark are injected by the home layout.
 - Active font setup is in **src/app/fonts.ts**: Geist Sans, DM Serif Display for headings, and Fraunces for serif text. Confirm the import before introducing another font.
@@ -97,7 +97,6 @@ Production runs on Vercel in a **different account from the local CLI**: project
 
 ## Known repository edges
 
-- The repository contains legacy-looking files and variants, including **src/--opengraph-image.tsx**, **src/--twitter-image.tsx**, **src/app/registry.tsx**, and multiple logo components. Confirm the import graph before treating one as active or deleting it.
 - **.next/** and **.claude/worktrees/** are generated/local workspace material; do not edit them as application source.
 - The production build currently passes but emits a Next warning about metadataBase falling back to http://localhost:3000 while resolving social images. Treat this as a baseline warning and investigate it when touching metadata or Open Graph/Twitter image behavior.
 

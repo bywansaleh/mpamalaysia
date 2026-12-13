@@ -21,7 +21,6 @@
     "**/*.{md,mdx,json,jsonc,json5,yaml,yml,toml,css,scss,html,vue,graphql,hbs}",
     ".*/**",
     "next-env.d.ts",
-    "public/**",
-    "tailwind.config.ts.old"
+    "public/**"
   ]
 }
