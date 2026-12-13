@@ -2,6 +2,8 @@ import { companyAddress, companyEmail, companyFax, companyPhone } from '@/app/co
 import { siteTitle } from '@/lib/config'
 import { cn } from '@/lib/utils'
 
+const YEAR = new Date().getFullYear()
+
 export default function Footer() {
   return (
     <footer
@@ -86,7 +88,7 @@ export default function Footer() {
         </div>
 
         <p className="text-xs font-medium text-muted-foreground">
-          {siteTitle} &copy; {new Date().getFullYear()}
+          {siteTitle} &copy; {YEAR}
         </p>
       </div>
     </footer>
