@@ -20,7 +20,7 @@ Use the repository as the source of truth: package scripts, current imports, rou
 
 Use Bun. `bun.lock` is the lockfile and `package.json#packageManager` pins the Bun version; do not reintroduce pnpm/npm lockfiles.
 
-Bun skips dependency lifecycle scripts unless the package is listed in `package.json#trustedDependencies` (currently `sharp`, `@parcel/watcher`, `unrs-resolver`). Add an entry there whenever a new dependency needs a postinstall build step, or its native binary silently will not be built.
+Bun skips dependency lifecycle scripts unless the package is listed in `package.json#trustedDependencies` (currently `sharp`). Add an entry there whenever a new dependency needs a postinstall build step, or its native binary silently will not be built.
 
 ~~~bash
 bun dev               # Next dev server on port 2656

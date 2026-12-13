@@ -3,9 +3,7 @@
   "version": "0.1.0",
   "packageManager": "bun@1.4.5",
   "trustedDependencies": [
-    "@parcel/watcher",
-    "sharp",
-    "unrs-resolver"
+    "sharp"
   ],
   "scripts": {
     "dev": "next -p 2656",
