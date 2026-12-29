@@ -63,7 +63,7 @@ The Instagram integration is server-only:
 - **INSTAGRAM_SETUP.md** is the operational companion for this integration. When changing the token flow, endpoint, fields, cache policy, or cron behavior, update that document too; code and vercel.json remain authoritative.
 - IG_USER_ID may exist in a local environment file, but current source does not read it.
 
-Metadata and discoverability live in **src/app/metadata.ts**, **src/app/sitemap.ts**, and **src/app/robots.ts**. Social previews are the static **src/app/opengraph-image.png** and **src/app/twitter-image.png**.
+Metadata and discoverability live in **src/app/metadata.ts**, **src/app/sitemap.ts**, and **src/app/robots.ts**. Social previews are the static **src/app/(home)/opengraph-image.png** and **src/app/(home)/twitter-image.png**. Keep them beside the layout that sets `metadataBase`; one level up, Next resolves them against http://localhost:3000.
 
 ## Deployment
 
@@ -98,7 +98,6 @@ Production runs on Vercel in a **different account from the local CLI**: project
 ## Known repository edges
 
 - **.next/** and **.claude/worktrees/** are generated/local workspace material; do not edit them as application source.
-- The production build currently passes but emits a Next warning about metadataBase falling back to http://localhost:3000 while resolving social images. Treat this as a baseline warning and investigate it when touching metadata or Open Graph/Twitter image behavior.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

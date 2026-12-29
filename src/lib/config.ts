@@ -1,4 +1,4 @@
-export const baseUrl = process.env.NODE_ENV === 'production' ? 'https://mpamalaysia.com' : 'http://localhost:2656'
+export const baseUrl = process.env.NODE_ENV === 'production' ? 'https://www.mpamalaysia.com' : 'http://localhost:2656'
 
 export const siteTitle = 'Music Publishers Association Malaysia'
 export const siteDescription =
