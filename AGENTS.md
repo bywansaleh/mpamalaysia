@@ -40,9 +40,9 @@ Formatting uses oxfmt. Config is `.oxfmtrc.json`. It sorts imports and ignores C
 
 TypeScript 7 is the only `typescript` in this repo. There is no TypeScript 6 package and no alias. ESLint is gone because typescript-eslint needs the TypeScript JS API, which TypeScript 7 does not ship.
 
-`next.config.mjs` sets `experimental.useTypeScriptCli: true`. Next 16.4 and later reject TypeScript 7 without it, even with `ignoreBuildErrors`. With it, Next type-checks through the `tsc` CLI.
+Next type-checks through the `tsc` CLI. That is its default, so `next.config.mjs` does not set `experimental.useTypeScriptCli`. Do not set it to `false`, because TypeScript 7 ships no JS API.
 
-The one security override in `package.json` exists because `@tailwindcss/typography` pins postcss-selector-parser 6.0.10, which has an advisory. The override moves that copy to 6.1.5. It is scoped to that parent, because only 6.x is affected. Keep `bun audit` free of new advisories, and do not drop an override without re-running it.
+The one security override in `package.json` exists because `@tailwindcss/typography` pins postcss-selector-parser 6.0.10, which has an advisory. The override moves that copy to 6.1.6. It is scoped to that parent, because only 6.x is affected. Keep `bun audit` free of new advisories, and do not drop an override without re-running it.
 
 The predev lifecycle removes the generated .next/ directory before `bun dev`. There is currently no test script or test tree; the normal validation baseline is lint, format check, TypeScript, build, and a browser smoke check for UI work.
 
